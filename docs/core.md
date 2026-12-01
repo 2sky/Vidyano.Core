@@ -64,7 +64,7 @@ await po.Save();
 
 ### Raw attribute options (`OptionsDirect`)
 
-`attr.Options` is the parsed view; `attr.OptionsDirect` is the raw `string[]` sent to and from the server, settable like the web client's `attribute.options`. Some attribute types carry client-written data there that the server reads on save — e.g. a BigFileUpload's upload sessions in `[0]`. Setting it doesn't mark the attribute changed, so set the value too:
+`attr.Options` is the parsed view; `attr.OptionsDirect` is the raw `string[]` sent to and from the server, settable like the web client's `attribute.options`. Some attribute types carry client-written data there that the server reads on save — e.g. a custom file upload's upload info in `[0]`. Setting it doesn't mark the attribute changed, so set the value too:
 
 ```csharp
 var upload = po["FileUpload"];

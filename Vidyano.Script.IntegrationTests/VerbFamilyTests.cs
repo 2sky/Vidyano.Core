@@ -603,7 +603,7 @@ public sealed class VerbFamilyTests
     [Fact]
     public async Task OptionsDirect_PublicSetter_ReachesServerOnSave()
     {
-        // Some attribute types (BigFileUpload) carry client-written data in Options that the server reads on
+        // Some attribute types (e.g. a custom file upload) carry client-written data in Options that the server reads on
         // save; tests drive that the way the web component does: set the value, then the raw options. A
         // TranslatedString reads its map from Options[0] on save, so it proves the raw options round-trip.
         var conn = await _app.Backend.StartAsync();
