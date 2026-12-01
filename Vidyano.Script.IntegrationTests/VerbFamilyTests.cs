@@ -601,6 +601,29 @@ public sealed class VerbFamilyTests
     }
 
     [Fact]
+    public async Task OptionsDirect_PublicSetter_ReachesServerOnSave()
+    {
+        // Some attribute types (BigFileUpload) carry client-written data in Options that the server reads on
+        // save; tests drive that the way the web component does: set the value, then the raw options. A
+        // TranslatedString reads its map from Options[0] on save, so it proves the raw options round-trip.
+        var conn = await _app.Backend.StartAsync();
+        var client = new Client(conn.HttpClient) { Uri = conn.BaseUri };
+        await client.SignInUsingCredentialsAsync("admin", "admin");
+
+        var po = await client.GetPersistentObjectAsync("Product", "1");
+        po.Edit();
+        var title = po["Title"];
+        await title.SetValueAsync("Widget-via-options");
+        var options = title.OptionsDirect.ToArray();
+        options[0] = """{"en":"Widget-via-options","nl":"Via opties","de":"Werkzeug"}""";
+        title.OptionsDirect = options;
+        await po.Save();
+
+        var reloaded = (TranslatedString)(await client.GetPersistentObjectAsync("Product", "1"))["Title"];
+        Assert.Equal("Via opties", reloaded!["nl"]);
+    }
+
+    [Fact]
     public async Task DateOnly_TimeOnly_ReadRoundTrips()
     {
         // The server maps a DateOnly property to a Date attribute (wire "dd-MM-yyyy", no time) and a TimeOnly

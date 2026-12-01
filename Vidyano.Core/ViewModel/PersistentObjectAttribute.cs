@@ -54,7 +54,11 @@ namespace Vidyano.ViewModel
 
         public string Rules => GetProperty<string>() ?? string.Empty;
 
-        internal string[] OptionsDirect
+        /// <summary>The attribute's raw service options, exactly as sent to and from the server (<see cref="Options"/>
+        /// is the parsed view). Mirrors the web client's <c>attribute.options</c> setter: some attribute types carry
+        /// client-written data the server reads back on save — e.g. a BigFileUpload's upload sessions in
+        /// <c>[0]</c>. Setting it does not mark the attribute changed; pair it with <see cref="SetValueAsync"/>.</summary>
+        public string[] OptionsDirect
         {
             get => GetProperty<string[]>("Options");
             set
