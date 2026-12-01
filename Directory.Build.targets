@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- .NET 11 runtime async: the runtime runs async methods natively (fewer state-machine allocations, cleaner
+       stack traces). Only the net11.0 builds opt in; a .targets file because a single-target project's
+       TargetFramework isn't known yet when Directory.Build.props is imported. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <Features>$(Features);runtime-async=on</Features>
+  </PropertyGroup>
+
+</Project>

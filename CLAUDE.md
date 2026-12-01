@@ -58,7 +58,7 @@ Use conditional compilation when necessary:
 
 ## Code Standards
 
-- **Language Version**: C# 13
+- **Language Version**: C# 15 (`net11.0` builds also enable runtime async via `Directory.Build.targets`)
 - **Async/Await**: ConfigureAwait(false) is mandatory (enforced at error level)
 - **Code Analysis**: Follows Microsoft.Managed.Recommended.Rules ruleset
 - **Naming**: Follow existing patterns - public members use PascalCase, private fields use camelCase
