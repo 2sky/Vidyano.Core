@@ -13,7 +13,7 @@ If you just want to run scripts from the command line, install the companion too
 dotnet add package Vidyano.Script
 ```
 
-Targets `net8.0` and `net10.0`. Pulls in `Vidyano.Core` transitively.
+Targets `net10.0` and `net11.0`. Pulls in `Vidyano.Core` transitively.
 
 ## Quick example
 

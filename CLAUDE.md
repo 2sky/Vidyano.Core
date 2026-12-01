@@ -44,15 +44,15 @@ Actions follow a hierarchical command pattern:
 ## Multi-Target Framework Support
 
 The project targets multiple frameworks - ensure compatibility when adding features:
-- .NET Standard 2.0 (for maximum compatibility)
-- .NET 8.0 (modern target)
+- .NET Standard 2.0 (for maximum compatibility, incl. .NET Framework)
+- .NET 10.0 and .NET 11.0 (modern targets; the Script packages, tool and tests target only these two, the Demo runs on .NET 11)
 
 Use conditional compilation when necessary:
 ```csharp
 #if NETSTANDARD2_0
 // .NET Standard 2.0 implementation
 #else
-// .NET 8.0 implementation
+// .NET 10.0 / 11.0 implementation
 #endif
 ```
 
