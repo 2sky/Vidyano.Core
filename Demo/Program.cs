@@ -115,6 +115,18 @@ try
         Console.WriteLine($"  after  — current: '{reloaded["Title"].Value}'   nl: '{after?["nl"]}'   de: '{after?["de"]}'");
     }
 
+    // Batching: several calls in one ExecuteBatch request. The ExecuteQuery step is chained to the GetQuery step,
+    // so the server runs the query it just loaded — one round trip instead of two.
+    if (products is not null)
+    {
+        var batch = client.CreateBatch();
+        var batchQuery = batch.GetQuery(products.Name);
+        var batchRows = batch.ExecuteQuery(batchQuery);
+        await batch.ExecuteAsync();
+
+        Console.WriteLine($"\nBatch (GetQuery + chained ExecuteQuery, one request): '{batchQuery.Result?.Name}' returned {batchRows.Result?["items"]?.Count() ?? 0} row(s)");
+    }
+
     Console.WriteLine("\n✅ Demo completed successfully!");
     Console.WriteLine("This demo boots a full Vidyano app from code and drives it with a Vidyano.Core client — no external server required.");
 }

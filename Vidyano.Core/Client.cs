@@ -915,6 +915,41 @@ namespace Vidyano
             }
         }
 
+        /// <summary>Starts a <see cref="RequestBatch"/>: several service calls, optionally chained, sent as one request.</summary>
+        public RequestBatch CreateBatch() => new RequestBatch(this);
+
+        internal async Task<JArray> PostBatchAsync(JArray steps)
+        {
+            try
+            {
+                IsBusy = true;
+
+                var data = CreateData();
+                data["steps"] = steps;
+
+                var response = await PostAsync("ExecuteBatch", data).ConfigureAwait(false);
+
+                var ex = (string)response["exception"] ?? (string)response["ExceptionMessage"];
+                if (!string.IsNullOrEmpty(ex))
+                    throw new Exception(ex);
+
+                AuthToken = (string)response["authToken"];
+                await UpdateSession(response).ConfigureAwait(false);
+
+                return response["responses"] as JArray ?? new JArray();
+            }
+            catch (Exception e)
+            {
+                OnException?.Invoke(e);
+
+                throw;
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
         public async Task<PersistentObject> ExecuteActionAsync(string action, PersistentObject parent = null, Query query = null, QueryResultItem[] selectedItems = null, Dictionary<string, string> parameters = null, bool skipHooks = false)
         {
             if (string.IsNullOrEmpty(action))
