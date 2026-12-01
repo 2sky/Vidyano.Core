@@ -468,7 +468,7 @@ namespace Vidyano.ViewModel
                 SetNotification(notification, ParseNotificationType(result["notificationType"]));
         }
 
-        private static NotificationType ParseNotificationType(JToken token)
+        internal static NotificationType ParseNotificationType(JToken token)
         {
             if (token == null || token.Type == JTokenType.Null)
                 return NotificationType.Error;

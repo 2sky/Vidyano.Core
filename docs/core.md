@@ -146,6 +146,24 @@ using (var file = File.Create(fileName))   // "Products.xlsx"
 
 Both `GetStreamAsync` overloads return a stream over the live HTTP response — dispose it promptly. A non-2xx response throws; a server-side failure is served as the body (an `Error.txt` stream carrying the message).
 
+## Batching requests
+
+`client.CreateBatch()` collects several calls (`GetPersistentObject`, `GetQuery`, `ExecuteQuery`, `ExecuteAction`) and sends them as **one** `ExecuteBatch` request; the server runs them in order. Each method returns a step handle whose `Result` / `Notification` / `NotificationType` are filled in by `ExecuteAsync`. Pass a step where a later step takes a `parent` or `query` to chain them — the server feeds the earlier result in, so it is still one round trip:
+
+```csharp
+var batch = client.CreateBatch();
+var order = batch.GetPersistentObject("Order", "order-id");
+var approved = batch.ExecuteAction("PersistentObject.Approve", parent: order);   // runs on the order loaded above
+var products = batch.GetQuery("Products");
+var rows = batch.ExecuteQuery(products);                                        // raw query result, as ExecuteQueryAsync
+await batch.ExecuteAsync();
+
+if (approved.NotificationType == NotificationType.Error)
+    Console.WriteLine(approved.Notification);
+```
+
+A failed step doesn't stop the batch: its `Result` is `null` and its error is in `Notification` (a step chained to it fails too). `ExecuteAsync` throws only when the request as a whole fails, e.g. when not signed in. Steps are raw service calls: no client-side action hooks, retry dialogs or streaming actions — use `ExecuteActionAsync` / `action.Execute` for those. A batch runs once.
+
 ## Demo application
 
 The [`Demo`](https://github.com/2sky/Vidyano.Core/tree/main/Demo) console app connects to the public demo service at `https://demo.vidyano.com`:
