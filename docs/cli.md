@@ -10,7 +10,7 @@ To embed the engine in your own .NET code instead, use [`Vidyano.Script`](./embe
 dotnet tool install -g Vidyano.Script.Tool
 ```
 
-Requires the .NET 10 runtime. Update with `dotnet tool update -g Vidyano.Script.Tool`.
+Requires the .NET 10 or .NET 11 runtime. Update with `dotnet tool update -g Vidyano.Script.Tool`.
 
 ## Hello, Vidyano
 

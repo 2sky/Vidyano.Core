@@ -3,7 +3,7 @@
 `Vidyano.Core` is the official .NET client SDK for Vidyano backends. It connects to a service, manages the session, and exposes the server's persistent objects, queries, and actions through an MVVM-friendly, async-first API.
 
 - **Cross-platform** — Windows, Linux, macOS.
-- **Multi-target** — .NET Standard 2.0, .NET 8.0, .NET 10.0.
+- **Multi-target** — .NET Standard 2.0, .NET 10.0, .NET 11.0.
 - **Async-first** — modern `async`/`await` throughout.
 - **MVVM** — built-in `INotifyPropertyChanged` for data binding.
 - **Internationalized** — 30+ languages built in.

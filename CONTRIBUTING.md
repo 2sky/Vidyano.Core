@@ -89,7 +89,7 @@ dotnet run
 - Write unit tests for new functionality
 - Ensure all tests pass before submitting a PR
 - Aim for good code coverage, especially for critical paths
-- Test against both .NET Standard 2.0 and .NET 8.0 targets
+- Test against the .NET Standard 2.0, .NET 10.0 and .NET 11.0 targets
 
 ### Commit Messages
 

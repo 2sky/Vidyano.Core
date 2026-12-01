@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>Demo</RootNamespace>
@@ -11,7 +11,7 @@
   <ItemGroup>
     <!-- The full Vidyano server library (brings the Minimal API + the Microsoft.AspNetCore.App
          framework reference); Vidyano.Core supplies the client this demo drives the server with. -->
-    <PackageReference Include="Vidyano" Version="6.0.20261014.6636" />
+    <PackageReference Include="Vidyano" Version="7.0.20261201.6908" />
     <ProjectReference Include="..\Vidyano.Core\Vidyano.Core.csproj" />
   </ItemGroup>
 

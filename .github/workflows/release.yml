@@ -18,10 +18,10 @@ jobs:
 
       - uses: actions/setup-dotnet@v6
         with:
-          # 8.0: Vidyano.Script.Tests runs on net8.0; 10.0: SDK + net10.0 targets.
+          # Every project targets net10.0 + net11.0; tests run on both.
           dotnet-version: |
-            8.0.x
             10.0.x
+            11.0.x
 
       - name: Check tag matches <Version>
         run: |
