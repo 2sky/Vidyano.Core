@@ -1124,6 +1124,9 @@ namespace Vidyano
             // Clear local state
             Application = null;
             Initial = null;
+            // CreateData sends Session on every request, so a kept Session would ride along on the next
+            // sign-in carrying the previous user's security token (rejected as tampering with user-bound tokens).
+            Session = null;
             User = string.Empty;
             AuthToken = null;
             AuthorizationHeader = null;
