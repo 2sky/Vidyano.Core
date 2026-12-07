@@ -96,12 +96,15 @@
     "package": "npx @vscode/vsce package"
   },
   "dependencies": {
-    "vscode-languageclient": "^10.1.2"
+    "vscode-languageclient": "^12.0.0"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
     "@types/vscode": "~1.91.0",
     "@vscode/vsce": "^4.0.0",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.9"
   }
 }
