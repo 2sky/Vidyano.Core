@@ -11,7 +11,7 @@
   <ItemGroup>
     <!-- The full Vidyano server library (brings the Minimal API + the Microsoft.AspNetCore.App
          framework reference); Vidyano.Core supplies the client this demo drives the server with. -->
-    <PackageReference Include="Vidyano" Version="7.0.20261201.6908" />
+    <PackageReference Include="Vidyano" Version="7.0.20261206.6973" />
     <ProjectReference Include="..\Vidyano.Core\Vidyano.Core.csproj" />
   </ItemGroup>
 
