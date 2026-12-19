@@ -426,7 +426,15 @@ namespace Vidyano
             using (responseMsg)
             {
                 if (!responseMsg.IsSuccessStatusCode)
-                    return Log(new JObject(new JProperty("exception", "error, status: " + responseMsg.StatusCode)));
+                {
+                    // At the service's ErrorStatusCodes Strict/Paranoid levels a refusal (unknown query, no right, ...)
+                    // answers 404/403 with the usual JSON body: keep its message rather than only the status.
+                    var refusal = await ReadRefusalAsync(responseMsg).ConfigureAwait(false);
+                    if (refusal == null)
+                        return Log(new JObject(new JProperty("exception", "error, status: " + responseMsg.StatusCode)));
+
+                    return Log(refusal);
+                }
 
                 using var stream = await responseMsg.Content.ReadAsStreamAsync().ConfigureAwait(false);
                 using var streamReader = CreateResponseReader(stream, responseMsg.Content);
@@ -474,6 +482,30 @@ namespace Vidyano
 
         // ReadAsStringAsync honored the Content-Type charset; keep that for non-UTF-8 servers.
         // An unknown/invalid charset falls back to UTF-8 (with BOM detection) instead of throwing.
+        /// <summary>The JSON body of a non-2xx answer when it carries an <c>exception</c>, with the status as <c>httpStatusCode</c>; otherwise <see langword="null"/>.</summary>
+        private static async Task<JObject> ReadRefusalAsync(HttpResponseMessage responseMsg)
+        {
+            var body = await responseMsg.Content.ReadAsStringAsync().ConfigureAwait(false);
+            if (!body.TrimStart().StartsWith("{", StringComparison.Ordinal))
+                return null;
+
+            JObject json;
+            try
+            {
+                json = JObject.Parse(body);
+            }
+            catch (JsonReaderException)
+            {
+                return null;
+            }
+
+            if (string.IsNullOrEmpty((string)json["exception"]))
+                return null;
+
+            json["httpStatusCode"] = (int)responseMsg.StatusCode;
+            return json;
+        }
+
         private static StreamReader CreateResponseReader(Stream stream, HttpContent content)
         {
             var charSet = content.Headers.ContentType?.CharSet?.Trim('"');
